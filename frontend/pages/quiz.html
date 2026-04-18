@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrainCash — Quiz</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    body { padding: 20px 16px 40px; max-width: 480px; margin: 0 auto; }
+    .quiz-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .back-btn { color: var(--text-muted); text-decoration: none; font-size: 14px; }
+    .progress-bar { background: var(--dark-3); border-radius: 100px; height: 6px; margin-bottom: 24px; overflow: hidden; }
+    .progress-fill { background: var(--green); height: 100%; border-radius: 100px; transition: width 0.4s ease; }
+    .question-num { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
+    .question-text { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; line-height: 1.35; margin-bottom: 28px; }
+    .options { display: flex; flex-direction: column; gap: 12px; }
+    .option { background: var(--card); border: 2px solid rgba(0,230,118,0.08); border-radius: 14px; padding: 18px 20px; font-size: 16px; font-weight: 500; cursor: pointer; transition: all 0.2s; text-align: left; color: var(--text); width: 100%; }
+    .option:hover:not(:disabled) { border-color: var(--green); background: rgba(0,230,118,0.05); }
+    .option.correct { border-color: var(--green); background: rgba(0,230,118,0.15); }
+    .option.wrong { border-color: var(--red); background: rgba(255,82,82,0.15); }
+    .result-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; z-index: 200; padding: 24px; }
+    .result-card { background: var(--card); border-radius: 24px; padding: 40px 32px; text-align: center; max-width: 360px; width: 100%; }
+    .result-emoji { font-size: 72px; margin-bottom: 16px; }
+    .result-title { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+    .result-score { color: var(--green); font-size: 48px; font-weight: 800; margin: 16px 0; }
+    .result-sub { color: var(--text-muted); font-size: 14px; margin-bottom: 28px; }
+  </style>
+</head>
+<body>
+  <div class="quiz-header">
+    <a href="dashboard.html" class="back-btn">← Quitter</a>
+    <div class="badge" id="categoryBadge">Quiz</div>
+    <div class="badge">⚡ <span id="pointsEarned">0</span> pts</div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width: 0%"></div></div>
+  <div class="question-num" id="questionNum">Question 1 / 5</div>
+  <div class="question-text" id="questionText">Chargement...</div>
+  <div class="options" id="options"><div class="spinner"></div></div>
+
+  <div class="result-overlay" id="resultOverlay" style="display:none;">
+    <div class="result-card">
+      <div class="result-emoji" id="resultEmoji">🏆</div>
+      <div class="result-title" id="resultTitle">Quiz terminé!</div>
+      <div class="result-score" id="resultScore">+0 pts</div>
+      <div class="result-sub" id="resultSub">Tes points ont été ajoutés à ton compte!</div>
+      <a href="dashboard.html" class="btn btn-primary btn-full">Retour au dashboard</a>
+      <br><br>
+      <a href="" class="btn btn-outline btn-full" onclick="location.reload(); return false;">Rejouer</a>
+    </div>
+  </div>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem('user'));
+    if (!user) window.location.href = 'login.html';
+
+    const params = new URLSearchParams(window.location.search);
+    const category = params.get('category') || 'General';
+    document.getElementById('categoryBadge').textContent = category;
+
+    let questions = [];
+    let currentIndex = 0;
+    let totalPoints = 0;
+
+    async function loadQuestions() {
+      try {
+        const res = await fetch(`http://localhost:3000/api/quiz/${category}`);
+        questions = await res.json();
+        showQuestion();
+      } catch (err) {
+        // Fallback si le serveur est éteint
+       questions = [
+          // --- CAMEROUN ---
+          { id: 1, question: "Quelle est la capitale du Cameroun ?", options: ["Douala", "Yaoundé", "Bafoussam", "Garoua"], answer: "Yaoundé", points: 10 },
+          { id: 2, question: "Quel est le point culminant du Cameroun ?", options: ["Mont Koupé", "Mont Cameroun", "Mont Manengouba", "Mont Mandara"], answer: "Mont Cameroun", points: 10 },
+          { id: 3, question: "Quelle ancienne gloire du football dirige actuellement la FECAFOOT ?", options: ["Rigobert Song", "Roger Milla", "Samuel Eto'o", "Patrick Mboma"], answer: "Samuel Eto'o", points: 10 },
+          
+          // --- SPORT ---
+          { id: 4, question: "Quel pays a remporté la Coupe du Monde de la FIFA en 2022 ?", options: ["France", "Croatie", "Brésil", "Argentine"], answer: "Argentine", points: 10 },
+          { id: 5, question: "Combien de joueurs composent une équipe de basketball sur le terrain ?", options: ["5", "6", "7", "11"], answer: "5", points: 10 },
+          { id: 6, question: "Dans quel sport s'est illustré le champion Usain Bolt ?", options: ["Natation", "Athlétisme", "Cyclisme", "Boxe"], answer: "Athlétisme", points: 10 },
+
+          // --- TECHNO ---
+          { id: 7, question: "Que signifie l'acronyme 'IA' ?", options: ["Internet Actif", "Interface Avancée", "Intelligence Artificielle", "Interaction Automatique"], answer: "Intelligence Artificielle", points: 10 },
+          { id: 8, question: "Quel langage de programmation est principalement utilisé pour dynamiser les pages web ?", options: ["Python", "JavaScript", "C++", "Java"], answer: "JavaScript", points: 10 },
+          { id: 9, question: "Qui est le fondateur de l'entreprise Microsoft ?", options: ["Steve Jobs", "Elon Musk", "Mark Zuckerberg", "Bill Gates"], answer: "Bill Gates", points: 10 },
+
+          // --- CULTURE ---
+          { id: 10, question: "Qui a peint le célèbre tableau 'La Joconde' ?", options: ["Vincent van Gogh", "Pablo Picasso", "Léonard de Vinci", "Claude Monet"], answer: "Léonard de Vinci", points: 10 },
+          { id: 11, question: "Quel est l'auteur de la pièce de théâtre 'Roméo et Juliette' ?", options: ["Victor Hugo", "William Shakespeare", "Molière", "Charles Baudelaire"], answer: "William Shakespeare", points: 10 },
+          { id: 12, question: "Quel pays est surnommé le 'Pays du Soleil Levant' ?", options: ["Chine", "Corée du Sud", "Japon", "Vietnam"], answer: "Japon", points: 10 },
+
+          // --- GÉNÉRAL ---
+          { id: 13, question: "Combien de pays composent le continent africain ?", options: ["48", "52", "54", "57"], answer: "54", points: 10 },
+          { id: 14, question: "Quelle est la planète la plus proche du Soleil ?", options: ["Vénus", "Mars", "Mercure", "Jupiter"], answer: "Mercure", points: 10 },
+          { id: 15, question: "Quel est le symbole chimique de l'eau ?", options: ["H2O", "CO2", "O2", "NaCl"], answer: "H2O", points: 10 }
+        ];
+        showQuestion();
+      }
+    }
+
+    function showQuestion() {
+      if (currentIndex >= questions.length) { showResults(); return; }
+      const q = questions[currentIndex];
+      document.getElementById('progressFill').style.width = (currentIndex / questions.length * 10) + '%';
+      document.getElementById('questionNum').textContent = `Question ${currentIndex + 1} / ${questions.length}`;
+      document.getElementById('questionText').textContent = q.question;
+      const optionsEl = document.getElementById('options');
+      optionsEl.innerHTML = '';
+      q.options.forEach(option => {
+        const btn = document.createElement('button');
+        btn.className = 'option';
+        btn.textContent = option;
+        btn.onclick = () => selectAnswer(btn, option, q);
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    async function selectAnswer(btn, selected, question) {
+  // Désactiver les boutons pour éviter le multi-clic
+  document.querySelectorAll('.option').forEach(b => b.disabled = true);
+
+  try {
+    // On demande au serveur : "Est-ce que c'est juste ?"
+    const response = await fetch('http://localhost:3000/api/quiz/answer', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ 
+        questionId: question.id, 
+        userAnswer: selected, 
+        userId: user.id 
+      })
+    });
+
+    const result = await response.json();
+
+    if (result.correct) {
+      btn.classList.add('correct');
+      totalPoints += result.pointsEarned;
+      document.getElementById('pointsEarned').textContent = totalPoints;
+    } else {
+      btn.classList.add('wrong');
+      // On affiche la bonne réponse retournée par le serveur
+      document.querySelectorAll('.option').forEach(b => {
+        if (b.textContent === result.correctAnswer) b.classList.add('correct');
+      });
+    }
+  } catch (error) {
+    console.error("Erreur de vérification:", error);
+  }
+
+  // Passer à la question suivante après 1.5s
+  setTimeout(() => { 
+    currentIndex++; 
+    showQuestion(); 
+  }, 1500);
+}
+
+    function showResults() {
+      const overlay = document.getElementById('resultOverlay');
+      overlay.style.display = 'flex';
+      document.getElementById('resultScore').textContent = `+${totalPoints} pts`;
+      const percent = questions.length > 0 ? Math.round((totalPoints / (questions.length * 10)) * 10) : 0;
+      if (percent >= 80) { document.getElementById('resultEmoji').textContent = '🏆'; document.getElementById('resultTitle').textContent = 'Excellent!'; document.getElementById('resultSub').textContent = 'Tu es un vrai champion!'; }
+      else if (percent >= 50) { document.getElementById('resultEmoji').textContent = '👍'; document.getElementById('resultTitle').textContent = 'Pas mal!'; document.getElementById('resultSub').textContent = 'Continue à t\'améliorer!'; }
+      else { document.getElementById('resultEmoji').textContent = '💪'; document.getElementById('resultTitle').textContent = 'Courage!'; document.getElementById('resultSub').textContent = 'Révise et réessaie!'; }
+      // Mettre à jour les points locaux
+      user.points = (user.points || 0) + totalPoints;
+      user.balance = (user.balance || 0) + totalPoints;
+      localStorage.setItem('user', JSON.stringify(user));
+    }
+
+    loadQuestions();
+  </script>
+</body>
+</html>

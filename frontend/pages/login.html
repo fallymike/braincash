@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrainCash — Connexion</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    body { padding: 24px 16px; max-width: 440px; margin: 0 auto; }
+    .back { color: var(--text-muted); text-decoration: none; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 32px; }
+    .page-title { font-size: 32px; font-weight: 800; margin-bottom: 6px; }
+    .page-sub { color: var(--text-muted); margin-bottom: 32px; font-size: 15px; }
+    .register-link { text-align: center; margin-top: 20px; color: var(--text-muted); font-size: 14px; }
+    .register-link a { color: var(--green); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <a href="index.html" class="back">← Retour</a>
+  <h1 class="page-title">Bon retour! 👋</h1>
+  <p class="page-sub">Connecte-toi pour continuer à jouer</p>
+  <div id="alert"></div>
+  <div class="input-group"><label>Email</label><input type="email" id="email" placeholder="exemple@email.com"></div>
+  <div class="input-group"><label>Mot de passe</label><input type="password" id="password" placeholder="Ton mot de passe"></div>
+  <button class="btn btn-primary btn-full" onclick="login()">Se connecter</button>
+  <div class="register-link">Pas encore de compte ? <a href="register.html">S'inscrire gratuitement</a></div>
+  <script>
+    async function login() {
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      if (!email || !password) { showAlert('Veuillez entrer votre email et mot de passe', 'error'); return; }
+      try {
+        const res = await fetch('http://localhost:3000/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) });
+        const data = await res.json();
+        if (res.ok) {
+          localStorage.setItem('token', data.token);
+          localStorage.setItem('user', JSON.stringify(data.user));
+          showAlert(data.message, 'success');
+          setTimeout(() => window.location.href = 'dashboard.html', 1000);
+        } else { showAlert(data.message, 'error'); }
+      } catch (err) { showAlert('Erreur de connexion au serveur', 'error'); }
+    }
+    function showAlert(message, type) { document.getElementById('alert').innerHTML = `<div class="alert alert-${type}">${message}</div>`; }
+  </script>
+</body>
+</html>

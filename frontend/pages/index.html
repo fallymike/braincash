@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrainCash — Gagne de l'argent avec ta culture</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40px 24px; background: radial-gradient(ellipse at 20% 50%, rgba(0,230,118,0.08) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(0,200,83,0.05) 0%, transparent 50%), var(--dark); }
+    .hero-logo { font-size: 52px; font-weight: 800; line-height: 1.1; margin-bottom: 16px; }
+    .hero-logo .brain { color: var(--green); }
+    .hero-sub { font-size: 18px; color: var(--text-muted); max-width: 300px; margin: 0 auto 40px; line-height: 1.6; }
+    .hero-cta { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 320px; }
+    .features { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 48px auto 0; max-width: 400px; }
+    .feature-card { background: var(--card); border-radius: 14px; padding: 18px; text-align: left; border: 1px solid rgba(0,230,118,0.08); }
+    .feature-icon { font-size: 28px; margin-bottom: 8px; display: block; }
+    .feature-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .feature-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+    .stats-row { display: flex; gap: 24px; justify-content: center; margin: 32px 0; }
+    .stat { text-align: center; }
+    .stat-number { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--green); }
+    .stat-label { font-size: 12px; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div class="hero-logo"><span class="brain">Brain</span><span>Cash</span></div>
+    <p class="hero-sub">Réponds aux questions, gagne des points, retire de l'argent réel 🇨🇲</p>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-number">500</div><div class="stat-label">pts/question</div></div>
+      <div class="stat"><div class="stat-number">2K</div><div class="stat-label">FCFA min retrait</div></div>
+      <div class="stat"><div class="stat-number">10K</div><div class="stat-label">FCFA/jour max</div></div>
+    </div>
+    <div class="hero-cta">
+      <a href="register.html" class="btn btn-primary btn-full">🚀 Créer un compte gratuit</a>
+      <a href="login.html" class="btn btn-outline btn-full">Se connecter</a>
+    </div>
+    <div class="features">
+      <div class="feature-card"><span class="feature-icon">🧠</span><div class="feature-title">5 catégories</div><div class="feature-desc">Sport, Techno, Culture, Cameroun, Général</div></div>
+      <div class="feature-card"><span class="feature-icon">💵</span><div class="feature-title">Argent réel</div><div class="feature-desc">Retrait via MTN MoMo et Orange Money</div></div>
+      <div class="feature-card"><span class="feature-icon">🏆</span><div class="feature-title">Classement</div><div class="feature-desc">Top 3 chaque mois, bonus spéciaux</div></div>
+      <div class="feature-card"><span class="feature-icon">👥</span><div class="feature-title">Parrainage</div><div class="feature-desc">Invite des amis et gagne des commissions</div></div>
+    </div>
+  </div>
+</body>
+</html>

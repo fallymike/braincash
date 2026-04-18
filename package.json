@@ -1,0 +1,14 @@
+{
+  "name": "braincash",
+  "version": "2.0.0",
+  "description": "BrainCash - Gagne de l'argent avec ta culture",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "firebase": "^10.7.0"
+  }
+}

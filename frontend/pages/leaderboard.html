@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrainCash — Classement</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    body { padding: 24px 16px 100px; max-width: 480px; margin: 0 auto; }
+    .page-title { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
+    .page-sub { color: var(--text-muted); font-size: 14px; margin-bottom: 28px; }
+    .bonus-card { background: linear-gradient(135deg, rgba(255,214,0,0.1), rgba(255,143,0,0.05)); border: 1px solid rgba(255,214,0,0.2); border-radius: 16px; padding: 20px; margin-bottom: 24px; text-align: center; }
+    .bonus-row { display: flex; justify-content: center; gap: 24px; margin-top: 14px; }
+    .bonus-amount { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; color: var(--gold); }
+    .bonus-label { font-size: 11px; color: var(--text-muted); }
+    .podium { display: flex; align-items: flex-end; justify-content: center; gap: 12px; margin-bottom: 32px; padding: 20px 0; }
+    .podium-item { text-align: center; flex: 1; }
+    .podium-avatar { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; margin: 0 auto 8px; font-weight: 800; }
+    .podium-1 .podium-avatar { background: linear-gradient(135deg, #FFD600, #FF8F00); width: 68px; height: 68px; }
+    .podium-2 .podium-avatar { background: linear-gradient(135deg, #B0BEC5, #607D8B); }
+    .podium-3 .podium-avatar { background: linear-gradient(135deg, #FF8A65, #D84315); }
+    .podium-name { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+    .podium-points { font-size: 12px; color: var(--text-muted); }
+    .podium-rank { font-size: 20px; margin-bottom: 6px; }
+    .podium-bar { border-radius: 10px 10px 0 0; margin-top: 10px; }
+    .podium-1 .podium-bar { height: 70px; background: rgba(255,214,0,0.12); border: 1px solid rgba(255,214,0,0.2); }
+    .podium-2 .podium-bar { height: 50px; background: rgba(176,190,197,0.1); border: 1px solid rgba(176,190,197,0.15); }
+    .podium-3 .podium-bar { height: 35px; background: rgba(255,138,101,0.1); border: 1px solid rgba(255,138,101,0.15); }
+    .leaderboard-list { display: flex; flex-direction: column; gap: 10px; }
+    .leaderboard-item { background: var(--card); border-radius: 14px; padding: 16px 18px; display: flex; align-items: center; gap: 14px; border: 1px solid rgba(0,230,118,0.06); }
+    .leaderboard-item.me { border-color: var(--green); background: rgba(0,230,118,0.06); }
+    .rank-num { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; color: var(--text-muted); min-width: 28px; }
+    .player-name { flex: 1; font-weight: 600; font-size: 15px; }
+    .player-points { font-weight: 700; color: var(--green); font-size: 15px; }
+    .you-badge { background: var(--green); color: var(--dark); font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 100px; margin-left: 6px; }
+  </style>
+</head>
+<body>
+  <h1 class="page-title">🏆 Classement</h1>
+  <p class="page-sub">Top joueurs ce mois-ci</p>
+
+  <div class="bonus-card">
+    <div style="font-weight: 800; font-size: 16px; margin-bottom: 6px;">🎁 Bonus pour les 3 premiers</div>
+    <div style="color: var(--text-muted); font-size: 13px;">Chaque mois, les meilleurs joueurs reçoivent un bonus!</div>
+    <div class="bonus-row">
+      <div><div class="bonus-amount">🥇 5K</div><div class="bonus-label">FCFA</div></div>
+      <div><div class="bonus-amount">🥈 3K</div><div class="bonus-label">FCFA</div></div>
+      <div><div class="bonus-amount">🥉 2K</div><div class="bonus-label">FCFA</div></div>
+    </div>
+  </div>
+
+  <div class="podium" id="podium"><div class="spinner"></div></div>
+  <div class="leaderboard-list" id="leaderboardList"></div>
+
+  <nav class="bottom-nav">
+    <a href="dashboard.html"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>Accueil</a>
+    <a href="quiz.html"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>Quiz</a>
+    <a href="leaderboard.html" class="active"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>Classement</a>
+    <a href="withdraw.html"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Retrait</a>
+  </nav>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem('user'));
+    if (!user) window.location.href = 'login.html';
+
+    function getInitials(name) { return name.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase(); }
+
+    async function loadLeaderboard() {
+      let players = [];
+      try {
+        const res = await fetch('http://localhost:3000/api/leaderboard');
+        players = await res.json();
+      } catch(e) {
+        players = [
+          { name: 'Armand K.', points: 8450 },
+          { name: 'Marie F.', points: 7200 },
+          { name: 'Patrick N.', points: 6800 },
+          { name: 'Sophie B.', points: 5400 },
+        ];
+      }
+      // Ajouter l'utilisateur courant
+      const meInList = players.find(p => p.name === user.name);
+      if (!meInList) players.push({ name: user.name, points: user.points || 0, isMe: true });
+      else meInList.isMe = true;
+      players.sort((a, b) => b.points - a.points);
+
+      renderPodium(players.slice(0, 3));
+      renderList(players);
+    }
+
+    function renderPodium(top3) {
+      const order = [top3[1], top3[0], top3[2]].filter(Boolean);
+      const classes = ['podium-2', 'podium-1', 'podium-3'];
+      const ranks = ['🥈', '🥇', '🥉'];
+      document.getElementById('podium').innerHTML = order.map((p, i) =>
+        `<div class="podium-item ${classes[i]}">
+          <div class="podium-rank">${ranks[i]}</div>
+          <div class="podium-avatar">${getInitials(p.name)}</div>
+          <div class="podium-name">${p.name.split(' ')[0]}</div>
+          <div class="podium-points">${(p.points||0).toLocaleString()} pts</div>
+          <div class="podium-bar"></div>
+        </div>`
+      ).join('');
+    }
+
+    function renderList(players) {
+      document.getElementById('leaderboardList').innerHTML = players.slice(3).map((p, i) =>
+        `<div class="leaderboard-item ${p.isMe ? 'me' : ''}">
+          <div class="rank-num">${i + 4}</div>
+          <div class="player-name">${p.name}${p.isMe ? '<span class="you-badge">MOI</span>' : ''}</div>
+          <div class="player-points">${(p.points||0).toLocaleString()} pts</div>
+        </div>`
+      ).join('');
+    }
+
+    loadLeaderboard();
+  </script>
+</body>
+</html>
